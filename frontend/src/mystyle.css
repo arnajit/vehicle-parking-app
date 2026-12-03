@@ -1,0 +1,79 @@
+/* Background */
+body {
+    background-color: #f5f7fb;
+    font-family: 'Inter', Arial, sans-serif;
+}
+
+/* Cards */
+.card {
+    border-radius: 14px !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* Titles */
+h1, h2, h3, h4, h5 {
+    font-weight: 600;
+}
+
+/* Buttons */
+.btn-warning {
+    border-radius: 20px;
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+.btn-success, .btn-primary, .btn-danger {
+    border-radius: 10px;
+    padding: 8px 16px;
+    font-weight: 500;
+}
+
+/* Navbar */
+.admin-header, .user-header {
+    background-color: #4caf50;
+    color: #fff;
+    padding: 10px;
+}
+.admin-header .nav-link,
+.user-header .nav-link {
+    color: #f6fff6 !important;
+    font-weight: 500;
+}
+
+/* Slots */
+.slot {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.slot:hover {
+    transform: scale(1.15);
+}
+
+.slot.available {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #a5d6a7;
+}
+.slot.occupied {
+    background-color: #ffebee;
+    color: #c62828;
+    border: 1px solid #ef9a9a;
+}
+.slot.reserved {
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeeba;
+}
+
+/* Page container spacing */
+.page-container {
+    padding: 20px;
+}

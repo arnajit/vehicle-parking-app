@@ -1,0 +1,150 @@
+/* ------------------------------------------------------- */
+/* GLOBAL BACKGROUND + FONT */
+/* ------------------------------------------------------- */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Inter", Arial, sans-serif;
+    background: url("https://images.unsplash.com/photo-1517142089942-ba376ce32a0a")
+                center/cover no-repeat fixed;
+}
+
+/* Dark overlay for all pages */
+.global-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.45);
+    z-index: -1;
+}
+
+/* Page wrapper for spacing on top of navbars */
+.page-wrapper {
+    padding-top: 40px;
+}
+
+/* ------------------------------------------------------- */
+/* GLOBAL CARD STYLING */
+/* ------------------------------------------------------- */
+.global-card, 
+.card {
+    background: #ffffff !important;
+    border-radius: 14px !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
+    padding: 24px;
+}
+
+/* ------------------------------------------------------- */
+/* HEADINGS */
+/* ------------------------------------------------------- */
+h1, h2, h3, h4, h5 {
+    font-weight: 700;
+    color: #222;
+}
+
+/* ------------------------------------------------------- */
+/* GLOBAL FORM INPUTS */
+/* ------------------------------------------------------- */
+input, textarea, select {
+    border-radius: 8px !important;
+    box-shadow: none !important;
+}
+
+/* ------------------------------------------------------- */
+/* BUTTONS */
+/* ------------------------------------------------------- */
+button, .btn {
+    border-radius: 10px !important;
+    padding: 10px 16px !important;
+    font-weight: 600 !important;
+    font-size: 1rem !important;
+}
+
+/* Primary & Success tweak */
+.btn-primary {
+    background-color: #007bff !important;
+}
+.btn-success {
+    background-color: #28a745 !important;
+}
+
+/* ------------------------------------------------------- */
+/* SLOTS (Parking Spot Styling) */
+/* ------------------------------------------------------- */
+.slot {
+    height: 32px;
+    width: 32px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.slot:hover {
+    transform: scale(1.15);
+}
+
+.slot.available {
+    background: #e8f5e9;
+    border: 1px solid #a5d6a7;
+    color: #1b5e20;
+}
+
+.slot.occupied {
+    background: #ffebee;
+    border: 1px solid #ef9a9a;
+    color: #c62828;
+}
+
+.slot.reserved {
+    background: #fff8e1;
+    border: 1px solid #ffe082;
+    color: #ff8f00;
+}
+
+/* ------------------------------------------------------- */
+/* NAVBAR OVERRIDES (Admin/User navbar) */
+/* ------------------------------------------------------- */
+.admin-header,
+.user-header {
+    background-color: #4caf50 !important;
+    color: white !important;
+    padding: 12px 18px;
+}
+
+.admin-header .nav-link,
+.user-header .nav-link {
+    color: #f6fff6 !important;
+    font-weight: 500;
+    margin-right: 12px;
+}
+
+.admin-header .nav-link:hover,
+.user-header .nav-link:hover {
+    text-decoration: underline;
+}
+
+/* Edit Profile button */
+.edit-profile-btn {
+    background: rgba(255,255,255,0.15) !important;
+    color: white !important;
+    border-radius: 20px !important;
+    padding: 6px 14px !important;
+    border: 1px solid rgba(255,255,255,0.4) !important;
+}
+.edit-profile-btn:hover {
+    background: white !important;
+    color: #4caf50 !important;
+}
+
+/* ------------------------------------------------------- */
+/* UTILITY */
+/* ------------------------------------------------------- */
+.text-center small {
+    opacity: 0.95;
+}

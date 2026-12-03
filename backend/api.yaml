@@ -1,0 +1,418 @@
+openapi: 3.0.0
+info:
+  title: Vehicle Parking App API
+  version: 1.0.0
+  description: |
+    Full API specification for the Vehicle Parking System.
+    This document includes detailed request/response structures,
+    authentication schema, and endpoint behavior.
+
+servers:
+  - url: http://localhost:5000
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        fullname:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        address:
+          type: string
+        pincode:
+          type: string
+        role:
+          type: string
+          enum: [admin, user]
+
+    ParkingLot:
+      type: object
+      properties:
+        id:
+          type: integer
+        location:
+          type: string
+        address:
+          type: string
+        pincode:
+          type: string
+        price:
+          type: number
+        max_spots:
+          type: integer
+
+    ParkingSpot:
+      type: object
+      properties:
+        id:
+          type: integer
+        lot_id:
+          type: integer
+        status:
+          type: string
+          enum: [A, R, O]
+
+    Reservation:
+      type: object
+      properties:
+        id:
+          type: integer
+        spot_id:
+          type: integer
+        user_id:
+          type: integer
+        vehicle_number:
+          type: string
+        status:
+          type: string
+          enum: [reserved, active, completed]
+        time_in:
+          type: string
+          format: date-time
+        time_out:
+          type: string
+          format: date-time
+
+paths:
+
+  #########################################################
+  # AUTHENTICATION
+  #########################################################
+
+  /api/login:
+    post:
+      summary: Login
+      description: Authenticate user or admin and return a JWT token.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+      responses:
+        '200':
+          description: Login successful
+        '401':
+          description: Wrong email or password
+
+  /api/register:
+    post:
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [fullname, email, password, phone, address, pincode]
+              properties:
+                fullname:
+                  type: string
+                email:
+                  type: string
+                password:
+                  type: string
+                phone:
+                  type: string
+                address:
+                  type: string
+                pincode:
+                  type: string
+      responses:
+        '201':
+          description: User created
+        '400':
+          description: Missing fields or user exists
+
+
+  #########################################################
+  # DASHBOARD
+  #########################################################
+
+  /api/dashboard:
+    get:
+      summary: Fetch dashboard details for Admin/User
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Dashboard response
+
+
+  #########################################################
+  # ADMIN — Parking Lot Management
+  #########################################################
+
+  /api/add_parkinglot:
+    post:
+      summary: Create a parking lot (Admin only)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [location, address, pincode, price, max_spots]
+              properties:
+                location:
+                  type: string
+                address:
+                  type: string
+                pincode:
+                  type: string
+                price:
+                  type: number
+                max_spots:
+                  type: integer
+      responses:
+        '201':
+          description: Parking lot created successfully
+
+  /api/edit_parkinglot/{lot_id}:
+    put:
+      summary: Edit parking lot details
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: lot_id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [location, address, pincode, price, max_spots]
+              properties:
+                location:
+                  type: string
+                address:
+                  type: string
+                pincode:
+                  type: string
+                price:
+                  type: number
+                max_spots:
+                  type: integer
+      responses:
+        '200':
+          description: Parking lot updated
+
+  /api/delete_lot/{lot_id}:
+    delete:
+      summary: Delete a parking lot
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: lot_id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Parking lot deleted
+        '400':
+          description: Spots are active/reserved
+
+  /api/spot_details/{spot_id}:
+    get:
+      summary: Get details of a parking spot (Admin only)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: spot_id
+          in: path
+          required: true
+      responses:
+        '200':
+          description: Spot details returned
+
+  /api/delete_spot/{spot_id}:
+    delete:
+      summary: Delete a spot (Admin only)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: spot_id
+          in: path
+          required: true
+      responses:
+        '200':
+          description: Spot deleted
+
+
+  #########################################################
+  # USER — Parking and Booking
+  #########################################################
+
+  /api/search_lots:
+    get:
+      summary: Search parking lots (User)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Search results
+
+  /api/pre_booking_details/{lot_id}:
+    get:
+      summary: Fetch details to reserve first available spot
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: lot_id
+          in: path
+          required: true
+      responses:
+        '200':
+          description: Pre-booking details returned
+
+  /api/reserve_spot:
+    post:
+      summary: Reserve a parking spot
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [lot_id, spot_id, vehicle_number]
+              properties:
+                lot_id:
+                  type: integer
+                spot_id:
+                  type: integer
+                vehicle_number:
+                  type: string
+      responses:
+        '200':
+          description: Spot reserved successfully
+
+  /api/park_spot:
+    post:
+      summary: Mark reservation as active (vehicle arrived)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reservation_id]
+              properties:
+                reservation_id:
+                  type: integer
+      responses:
+        '200':
+          description: Parking started
+
+  /api/user_release_details/{reservation_id}:
+    get:
+      summary: Calculate total parking cost before release
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: reservation_id
+          in: path
+          required: true
+      responses:
+        '200':
+          description: Cost summary
+
+  /api/user_release_spot:
+    post:
+      summary: Release a parking spot and complete the session
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reservation_id]
+              properties:
+                reservation_id:
+                  type: integer
+      responses:
+        '200':
+          description: Spot released
+
+  /api/user/history:
+    get:
+      summary: User reservation history
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: History returned
+
+  /api/user_summary:
+    get:
+      summary: Summary counts for user
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Summary returned
+
+
+  #########################################################
+  # BACKGROUND JOBS
+  #########################################################
+
+  /export_csv_user:
+    get:
+      summary: Trigger CSV export (Async)
+
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: CSV job started
+
+  /api/csv_result/{task_id}:
+    get:
+      summary: Fetch CSV file after task completion
+      parameters:
+        - name: task_id
+          in: path
+          required: true
+      responses:
+        '200':
+          description: File returned
+
+  /api/send_mail:
+    get:
+      summary: Trigger monthly parking report mail
+      responses:
+        '200':
+          description: Email task triggered
